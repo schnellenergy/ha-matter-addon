@@ -1,0 +1,52 @@
+{
+  "name": "Home Pulse",
+  "slug": "home_pulse",
+  "description": "Real-time interactive speed & reliability experience for 11Degrees docks",
+  "version": "1.1.26",
+  "arch": [
+    "aarch64",
+    "amd64",
+    "armhf",
+    "armv7",
+    "i386"
+  ],
+  "startup": "services",
+  "boot": "auto",
+  "init": false,
+  "ingress": true,
+  "ingress_port": 8099,
+  "ports": {
+    "8099/tcp": 8099
+  },
+  "ports_description": {
+    "8099/tcp": "Home Pulse Kiosk Dashboard"
+  },
+  "hassio_api": true,
+  "hassio_role": "default",
+  "options": {
+    "matter_server_url": "ws://core-matter-server:5580/ws",
+    "custom_storage_url": "http://homeassistant:8100",
+    "dock_cluster_id": 4294048801,
+    "attr_press_total": 10,
+    "attr_press_success": 11,
+    "attr_encoder_total": 12,
+    "attr_encoder_success": 13,
+    "instantaneous_threshold_ms": 100,
+    "optimal_threshold_ms": 250,
+    "return_timeout_sec": 10,
+    "unack_timeout_sec": 10
+  },
+  "schema": {
+    "matter_server_url": "str?",
+    "custom_storage_url": "str?",
+    "dock_cluster_id": "int?",
+    "attr_press_total": "int?",
+    "attr_press_success": "int?",
+    "attr_encoder_total": "int?",
+    "attr_encoder_success": "int?",
+    "instantaneous_threshold_ms": "int?",
+    "optimal_threshold_ms": "int?",
+    "return_timeout_sec": "int?",
+    "unack_timeout_sec": "int?"
+  }
+}

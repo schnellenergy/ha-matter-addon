@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Home Pulse — 11 DEGREES</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Unbounded:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="kiosk-body">
+
+  <!-- ======================================================================
+       SCREEN 1: Setup Screen (White & Blue Theme, Two-Half Layout)
+       ====================================================================== -->
+  <section id="screen1" class="screen screen-setup active">
+    <!-- Top Left Brand Title -->
+    <div class="brand-top-left">11 DEGREES</div>
+
+    <div class="split-setup-container">
+      <!-- LEFT HALF: Glassy Transparent Blue Container -->
+      <div class="setup-left-half">
+        <div class="glass-setup-panel">
+          <h2 class="panel-heading">CONFIGURE</h2>
+
+          <!-- INPUT 1: SMASH IP -->
+          <div class="input-row" id="ipRow">
+            <div class="input-wrapper" id="ipWrapper">
+              <fieldset class="notched-outline" id="ipNotchedBox">
+                <legend class="notched-legend" id="ipNotchedLabel">SMASH IP</legend>
+              </fieldset>
+              <input type="text" id="hubIpInput" class="real-input" placeholder="Enter Your SMASH IP"
+                autocomplete="off" />
+            </div>
+
+            <!-- Circular Action Button in Configure Blue Shade -->
+            <button id="fetchDocksBtn" class="circle-action-btn" title="Discover Docks" type="button">
+              <svg class="btn-icon btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+              <span class="btn-spinner hidden"></span>
+            </button>
+          </div>
+
+          <!-- INPUT 2: Choose Your Device (Greyed out until -> clicked) -->
+          <div class="input-row disabled-row" id="deviceRow">
+            <div class="input-wrapper" id="deviceWrapper">
+              <fieldset class="notched-outline" id="deviceNotchedBox">
+                <legend class="notched-legend" id="deviceNotchedLabel">Found 0 Device(s)</legend>
+              </fieldset>
+              <input type="text" id="deviceDisplayInput" class="real-input" placeholder="Choose Your Device" readonly
+                autocomplete="off" />
+            </div>
+
+            <!-- Circular Dropdown Button with Chevron rotating upward when open -->
+            <button id="deviceDropdownBtn" class="circle-action-btn" title="Toggle Device List" type="button" disabled>
+              <svg class="btn-icon btn-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown List of Devices with Custom Checkboxes in Linear Blue Theme -->
+            <div id="deviceListDropdown" class="dropdown-panel hidden">
+              <div id="deviceListItems" class="dropdown-list-items">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- INPUT 3: Choose the Metric (Speed or Reliability - Single Select) -->
+          <div class="input-row" id="metricRow">
+            <div class="input-wrapper" id="metricWrapper">
+              <fieldset class="notched-outline" id="metricNotchedBox">
+                <legend class="notched-legend" id="metricNotchedLabel">Metric</legend>
+              </fieldset>
+              <input type="text" id="metricDisplayInput" class="real-input" value="" placeholder="Choose the Metric"
+                readonly autocomplete="off" />
+            </div>
+
+            <!-- Circular Dropdown Button with Chevron rotating upward when open -->
+            <button id="metricDropdownBtn" class="circle-action-btn" title="Toggle Metric List" type="button">
+              <svg class="btn-icon btn-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown List of Metrics with Custom Checkboxes -->
+            <div id="metricListDropdown" class="dropdown-panel hidden">
+              <div class="dropdown-list-items">
+                <div class="dropdown-item" id="metricItemSpeed">
+                  <label class="custom-check-item">
+                    <input type="checkbox" id="checkSpeed" class="real-check" value="Speed" />
+                    <span class="custom-check-box">
+                      <svg class="check-tick-svg" viewBox="0 0 12 10" fill="none">
+                        <path d="M1 5L4.5 8.5L11 1.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="item-label">Speed</span>
+                  </label>
+                </div>
+                <div class="dropdown-item" id="metricItemReliability">
+                  <label class="custom-check-item">
+                    <input type="checkbox" id="checkReliability" class="real-check" value="Reliability" />
+                    <span class="custom-check-box">
+                      <svg class="check-tick-svg" viewBox="0 0 12 10" fill="none">
+                        <path d="M1 5L4.5 8.5L11 1.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="item-label">Reliability</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DONE Button: Centered, exact same width & curvature as input field, in configure text color -->
+          <button id="saveConfigBtn" class="done-btn" type="button">
+            DONE
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT HALF: Accurate Code Recreation of Image 3 - All 5 Complete Columns -->
+      <div class="setup-right-half">
+        <div class="art-frame">
+          <svg class="geometric-art" viewBox="0 0 655 737" preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="artBgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3851a5" />
+                <stop offset="25%" stop-color="#374da2" />
+                <stop offset="37%" stop-color="#244095" />
+                <stop offset="100%" stop-color="#244095" />
+              </linearGradient>
+            </defs>
+            <!-- Background Blue Gradient -->
+            <rect width="655" height="737" fill="url(#artBgGrad)" />
+
+            <!-- 5 Bauhaus Architectural Columns (width = 131 each, R = 65.5) -->
+
+            <!-- Column 1 (x: 0 to 131) -->
+            <path d="M 0 -10 L 131 -10 L 131 360 A 65.5 65.5 0 0 1 0 360 Z" fill="#2d7fc9" />
+            <path d="M 0 745 L 0 635 A 131 131 0 0 1 131 504 L 131 745 Z" fill="#ffffff" />
+
+            <!-- Column 2 (x: 131 to 262) & Column 3 (x: 262 to 393) Top:
+                 Two-Column Semicircular U-Bowl (R = 131) matching bottom arch across Col 3 & 4 with opposite colors:
+                 Col 2 (left) = WHITE, Col 3 (right) = BLUE -->
+            <!-- Column 2 Top: Left half of U-bowl in WHITE -->
+            <path d="M 131 -10 L 262 -10 L 262 277 A 131 131 0 0 1 131 146 Z" fill="#ffffff" />
+            <!-- Column 2 Middle/Bottom: Blue Pillar with rounded top, SHARP EDGED at the bottom -->
+            <path d="M 131 340 A 65.5 65.5 0 0 1 262 340 L 262 745 L 131 745 Z" fill="#2d7fc9" />
+
+            <!-- Column 3 -->
+            <!-- Column 3 Middle: White candle merged seamlessly under the blue top shape, with rounded bottom -->
+            <path d="M 262 146 L 393 146 L 393 390 A 65.5 65.5 0 0 1 262 390 Z" fill="#ffffff" />
+            <!-- Column 3 Top: Right half of U-bowl in BLUE (covers top of white candle) -->
+            <path d="M 262 -10 L 393 -10 L 393 146 A 131 131 0 0 1 262 277 Z" fill="#2d7fc9" />
+            <!-- Column 3 Bottom: Blue Left Half of Dome -->
+            <path d="M 262 745 L 262 635 A 131 131 0 0 1 393 504 L 393 745 Z" fill="#2d7fc9" />
+
+            <!-- Column 4 (x: 393 to 524) -->
+            <!-- Column 4 Top: Dark Royal Blue Pill -->
+            <path d="M 393 -10 L 524 -10 L 524 230 A 65.5 65.5 0 0 1 393 230 Z" fill="#243f94" />
+            <!-- Column 4 Middle: Blue Pill -->
+            <rect x="393" y="275" width="131" height="470" rx="65.5" ry="65.5" fill="#2d7fc9" />
+            <!-- Column 4 Bottom: White Right Half of Dome -->
+            <path d="M 393 745 L 393 504 A 131 131 0 0 1 524 635 L 524 745 Z" fill="#ffffff" />
+
+            <!-- Column 5 (x: 524 to 655) -->
+            <path d="M 524 -10 L 655 -10 L 655 360 A 65.5 65.5 0 0 1 524 360 Z" fill="#2d7fc9" />
+            <path d="M 524 745 L 524 635 A 131 131 0 0 1 655 504 L 655 745 Z" fill="#ffffff" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discreet Settings Trigger for Screen 2 / 3 -->
+  <button id="configBtn" class="discrete-gear-btn" title="Configure Station">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path
+        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+      </path>
+    </svg>
+  </button>
+
+  <!-- ======================================================================
+       SCREEN 2: Ready / Attract Mode (White Theme, 3-Column Bauhaus, Cursive Prompt)
+       ====================================================================== -->
+  <section id="screen2" class="screen screen-attract screen-two-half">
+    <!-- Top Left Brand Title: Same place, same font and size as first and third page -->
+    <div class="brand-top-left">11 DEGREES</div>
+
+    <!-- Hidden state trackers for backend compatibility -->
+    <span id="activeStationModeText" class="hidden"></span>
+    <span id="activeDockName" class="hidden"></span>
+
+    <!-- REMAINING WHITE SPACE: Centered Slogan & Stylish Cursive Prompt -->
+    <div class="result-left-area" id="screen2LeftArea">
+      <div class="attract-center-box">
+        <h1 class="attract-main-heading">NEXT DEGREE OF LIVING</h1>
+        <p class="attract-cursive-prompt">Touch To Experience It</p>
+      </div>
+    </div>
+
+    <!-- RIGHTMOST: First 3 columns from the first page, same design, same width -->
+    <div class="result-right-artwork">
+      <div class="art-frame">
+        <svg class="geometric-art" viewBox="0 0 393 737" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="artBgGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3851a5" />
+              <stop offset="25%" stop-color="#374da2" />
+              <stop offset="37%" stop-color="#244095" />
+              <stop offset="100%" stop-color="#244095" />
+            </linearGradient>
+          </defs>
+          <rect width="393" height="737" fill="url(#artBgGrad2)" />
+
+          <!-- 3 Columns from First Page (Width = 131 each, R = 65.5) -->
+          <!-- Column 1 (x: 0 to 131) -->
+          <path d="M 0 -10 L 131 -10 L 131 360 A 65.5 65.5 0 0 1 0 360 Z" fill="#2d7fc9" />
+          <path d="M 0 745 L 0 635 A 131 131 0 0 1 131 504 L 131 745 Z" fill="#ffffff" />
+
+          <!-- Column 2 (x: 131 to 262) & Column 3 (x: 262 to 393) Top U-Bowl -->
+          <!-- Column 2 Top: Left half of U-bowl in WHITE -->
+          <path d="M 131 -10 L 262 -10 L 262 277 A 131 131 0 0 1 131 146 Z" fill="#ffffff" />
+          <!-- Column 2 Middle/Bottom: Blue Pillar with rounded top, SHARP EDGED at the bottom -->
+          <path d="M 131 340 A 65.5 65.5 0 0 1 262 340 L 262 745 L 131 745 Z" fill="#2d7fc9" />
+
+          <!-- Column 3 -->
+          <!-- Column 3 Middle: White candle merged seamlessly under the blue top shape -->
+          <path d="M 262 146 L 393 146 L 393 390 A 65.5 65.5 0 0 1 262 390 Z" fill="#ffffff" />
+          <!-- Column 3 Top: Right half of U-bowl in BLUE -->
+          <path d="M 262 -10 L 393 -10 L 393 146 A 131 131 0 0 1 262 277 Z" fill="#2d7fc9" />
+          <!-- Column 3 Bottom: Blue Left Half of Dome -->
+          <path d="M 262 745 L 262 635 A 131 131 0 0 1 393 504 L 393 745 Z" fill="#2d7fc9" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 3: Third Page — Speed Metric Display
+       ====================================================================== -->
+  <section id="screen3" class="screen screen-result pd-screen">
+    <!-- Ambient canvas: brand arches reinterpreted as a faint architectural backdrop -->
+    <div class="pd-canvas" aria-hidden="true">
+      <span class="pd-glow g1"></span>
+      <span class="pd-glow g2"></span>
+      <svg class="pd-arches" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <path d="M 1180 900 L 1180 420 A 130 130 0 0 1 1440 420 L 1440 900" />
+        <path d="M 1460 900 L 1460 300 A 130 130 0 0 1 1720 300 L 1720 900" />
+        <path d="M 900 900 L 900 560 A 130 130 0 0 1 1160 560 L 1160 900" />
+        <path d="M -120 -10 L -120 360 A 130 130 0 0 0 140 360 L 140 -10" />
+        <path d="M 160 -10 L 160 240 A 130 130 0 0 0 420 240 L 420 -10" />
+      </svg>
+    </div>
+
+    <header class="pd-topbar">
+      <div class="pd-brand">11 DEGREES</div>
+      <div class="pd-live"><span class="pd-live-dot"></span>Live from <span id="page3DockName">your dock</span></div>
+    </header>
+
+    <div class="result-left-area pd-area">
+
+      <!-- ================================================================
+           SPEED — animation in the arch window, then the measured time
+           ================================================================ -->
+      <div class="speed-meter-container xp-fit pd-speed" id="speedContainer">
+        <span class="pd-sr" id="speedSectionTitle">Speed</span>
+
+        <div class="pd-stage tier-idle" id="speedHeroCard">
+          <div class="pd-arch-wrap">
+            <span class="pd-arch-halo"></span>
+            <div class="pd-arch">
+              <span class="pd-sky"></span>
+              <span class="pd-streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+
+              <div class="pd-tag"><span class="pd-tag-dot"></span><span id="heroTierText">Ready</span></div>
+
+              <div class="hero-lottie pd-lottie" id="heroLottieRocket" data-tier="rocket"></div>
+              <div class="hero-lottie pd-lottie" id="heroLottieFlight" data-tier="flight"></div>
+              <div class="hero-lottie pd-lottie" id="heroLottieCar" data-tier="car"></div>
+
+              <div class="pd-pulse" aria-hidden="true">
+                <span class="pd-ring"></span><span class="pd-ring"></span><span class="pd-ring"></span>
+                <span class="pd-core">
+                  <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="pd-status">
+                <h2 class="pd-status-title" id="heroStatusHeadline">Press any button on the dock</h2>
+                <p class="pd-status-sub" id="heroStatusSub">We'll time how fast your home responds.</p>
+              </div>
+
+              <span class="pd-shine" aria-hidden="true"></span>
+            </div>
+            <span class="pd-floor" aria-hidden="true"></span>
+          </div>
+
+          <div class="pd-result" id="heroResult">
+            <div class="pd-value">
+              <span class="pd-value-num" id="heroValueNum">0</span>
+              <span class="pd-value-unit">ms</span>
+            </div>
+            <h2 class="pd-headline" id="heroHeadline"></h2>
+            <p class="pd-sub" id="heroSub"></p>
+
+            <div class="pd-scale" id="heroScale">
+              <div class="pd-scale-track">
+                <span class="pd-scale-fill" id="heroScaleFill"></span>
+                <span class="pd-scale-tick" style="left:33.333%"></span>
+                <span class="pd-scale-tick" style="left:66.666%"></span>
+                <span class="pd-scale-marker" id="heroScaleMarker"></span>
+              </div>
+              <div class="pd-scale-labels">
+                <span data-tier="rocket"><b>Rocket</b>under 5 ms</span>
+                <span data-tier="flight"><b>Jet</b>under 100 ms</span>
+                <span data-tier="car"><b>Race car</b>100 ms and up</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legacy tachometer: kept in the DOM so existing logic runs unchanged; never shown -->
+        <div class="pd-legacy" aria-hidden="true">
+          <div class="tachometer-wrapper" id="speedTachometerWrapper">
+            <svg class="tachometer-svg" viewBox="0 0 390 390" width="390" height="390">
+              <path id="meterTrackBg" class="meter-arc-bg" d="" />
+              <path id="meterArcActive" class="meter-arc-active" d="" />
+              <g id="meterTicksGroup" class="meter-ticks-group"></g>
+            </svg>
+            <span id="speedValue" class="speed-digits">--</span>
+          </div>
+          <div id="categoryBadge" class="category-pill cat-idle"><span id="categoryText">Ready</span></div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           RELIABILITY — average in the arch, totals either side
+           ================================================================ -->
+      <div class="reliability-meter-container xp-fit pd-rel hidden" id="reliabilityContainer">
+        <span class="pd-sr" id="reliabilitySectionTitle">Reliability</span>
+        <h2 class="pd-rel-headline">Every command, every time.</h2>
+
+        <div class="pd-rel-stage">
+          <div class="pd-stat" id="relCardTotal">
+            <div class="rel-card-value rolling-number pd-stat-num" id="rollTotalEvents" data-current-val="0">
+              <span class="digit-col"><span class="digit-track"><span class="digit-item current">0</span></span></span>
+            </div>
+            <div class="pd-stat-label">Total events</div>
+            <div class="pd-stat-sub">Every press on the dock</div>
+          </div>
+
+          <div class="pd-flow" aria-hidden="true"><span></span></div>
+
+          <div class="pd-rel-arch-wrap" id="relCircleWrapper">
+            <span class="pd-arch-halo"></span>
+            <div class="pd-arch pd-rel-arch">
+              <span class="pd-sky"></span>
+              <span class="pd-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg class="pd-wave w1" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 60 Q 100 25 200 60 T 400 60 T 600 60 T 800 60 T 1000 60 T 1200 60 T 1400 60 T 1600 60 V 120 H 0 Z" />
+              </svg>
+              <svg class="pd-wave w2" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 60 Q 100 25 200 60 T 400 60 T 600 60 T 800 60 T 1000 60 T 1200 60 T 1400 60 T 1600 60 V 120 H 0 Z" />
+              </svg>
+
+              <div class="pd-rel-core">
+                <div class="pd-rel-number"><span id="reliabilityPercentValue">100</span><span class="pd-rel-unit">%</span></div>
+                <div class="pd-rel-label">Average reliability</div>
+                <div class="pd-rel-badge" id="relOrbBadge"><span class="pd-tag-dot"></span><span id="relOrbBadgeText">Zero misses</span></div>
+              </div>
+              <span class="pd-shine" aria-hidden="true"></span>
+            </div>
+            <span class="pd-floor" aria-hidden="true"></span>
+          </div>
+
+          <div class="pd-flow reverse" aria-hidden="true"><span></span></div>
+
+          <div class="pd-stat success" id="relCardSuccess">
+            <div class="rel-card-value rolling-number pd-stat-num" id="rollSuccessEvents" data-current-val="0">
+              <span class="digit-col"><span class="digit-track"><span class="digit-item current">0</span></span></span>
+            </div>
+            <div class="pd-stat-label">Successful events</div>
+            <div class="pd-stat-sub">Done exactly as asked</div>
+          </div>
+        </div>
+
+        <p class="pd-rel-promise" id="relPromise">Think it, and it's done. Not a single command missed.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="./static/vendor/lottie_light.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
